@@ -26,11 +26,19 @@ defmodule CentralWeb.SessionHTML do
         </.form>
       </div>
       <.phone_button :if={@central_pc?} />
+      <label :if={!@central_pc?} class="btn login__scan">
+        Scan QR
+        <input id="photo" class="sr-only" type="file" accept="image/*" capture="environment" />
+      </label>
+      <p id="scan-problem" class="error login__note" role="alert" hidden>
+        No sign-in QR found. Fill the frame with the code and try again.
+      </p>
       <p :if={!@central_pc?} class="muted login__note">
-        To sign in with the phone, open this page on the Central PC and scan its QR code
-        with the phone's camera.
+        On the Central PC, open this page and press "Connect a phone" to get the QR code.
       </p>
     </main>
+    <script :if={!@central_pc?} defer src={~p"/assets/js/vendor/jsQR.js"}>
+    </script>
     <script defer src={~p"/assets/js/login.js"}>
     </script>
     """

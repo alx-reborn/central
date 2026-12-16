@@ -23,7 +23,8 @@ mix central.key     # long key for another computer; signs everyone out
 ```
 
 On the Central PC the web also has "Connect a phone" (open it as `http://localhost:4000`), which shows the QR.
-Scan it with the phone's camera.
+Scan it with the phone's camera app, or with "Scan QR" on the phone's sign-in page (it takes a photo, read
+by [jsQR](https://github.com/cozmo/jsQR) 1.4.0, Apache-2.0, vendored in `priv/static/assets/js/vendor/`).
 
 Both commands need a shell on the Central PC. Sessions last 90 days; "Log out" ends one.
 For a phone on the same network: `LAN=1 CENTRAL_URL=http://<pc-ip>:4000 mix phx.server` (and the same

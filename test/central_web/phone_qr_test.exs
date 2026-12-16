@@ -29,7 +29,7 @@ defmodule CentralWeb.PhoneQRTest do
   test "anyone else gets no button and no QR", %{conn: conn} do
     conn = %{conn | host: "central.example.com"}
 
-    refute conn |> get(~p"/login") |> html_response(200) =~ "Connect a phone"
+    refute conn |> get(~p"/login") |> html_response(200) =~ ~s(action="/login/qr")
     assert conn |> post(~p"/login/qr") |> response(403)
   end
 

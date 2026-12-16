@@ -1,8 +1,7 @@
-:root {
-  color-scheme: light;
-  font-family: system-ui, sans-serif;
-}
-
-body {
-  margin: 2rem;
-}
+/* Layout only, on top of the components in alx.css (copied unchanged from the prototype). */
+.login { width: min(100% - 32px, 380px); margin: 12vh auto; display: flex; flex-direction: column; gap: var(--sp-5); }
+.login .hero__logo { align-self: center; }
+.login h1, .login__note { text-align: center; }
+.error { color: var(--accent); }
+.main.home { padding-block: var(--sp-5); }
+.panel__form { display: flex; flex-direction: column; gap: var(--sp-4); }

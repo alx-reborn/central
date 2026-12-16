@@ -32,7 +32,8 @@ defmodule CentralWeb.NodeSocketTest do
         Process.sleep(:infinity)
       end)
 
-    assert eventually(fn -> render(view) =~ "desk · linux" end)
+    assert eventually(fn -> has_element?(view, "#nodes h3", "desk") end)
+    assert has_element?(view, "#nodes span", "linux")
     Process.exit(node, :kill)
     assert eventually(fn -> render(view) =~ "No PC connected" end)
   end

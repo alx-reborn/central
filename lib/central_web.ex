@@ -17,7 +17,7 @@ defmodule CentralWeb do
   those modules here.
   """
 
-  def static_paths, do: ~w(assets favicon.ico robots.txt)
+  def static_paths, do: ~w(assets png favicon.ico favicon.svg site.webmanifest robots.txt)
 
   def router do
     quote do

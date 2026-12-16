@@ -17,7 +17,7 @@ defmodule CentralWeb.HomeLiveTest do
     assert html_response(conn, 200) =~ "connecting"
 
     {:ok, _view, html} = live(conn)
-    assert html =~ "live</p>"
+    assert html =~ "<span>live</span>"
   end
 
   test "logout closes the door, also for the live socket", %{conn: conn} do

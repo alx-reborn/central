@@ -29,3 +29,7 @@ central-*.tar
 *.db
 *.db-*
 
+
+# Drawn from OpenCode's wordmark: kept on this PC until publishing it is decided.
+# Without it the titles fall back to a monospace font.
+/priv/static/assets/fuentes/OpenCodeGrid-Text-Regular.woff2

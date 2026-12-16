@@ -19,16 +19,27 @@ defmodule CentralWeb.HomeLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <main>
-      <h1>General</h1>
-      <p id="status">{if @live?, do: "live", else: "connecting"}</p>
-      <h2>Nodes</h2>
-      <p :if={@nodes == []}>No PC connected.</p>
-      <ul id="nodes">
-        <li :for={node <- @nodes}>{node.name} · {node.os} · {node.version}</li>
-      </ul>
-      <.form for={%{}} action={~p"/logout"}>
-        <button type="submit">Log out</button>
+    <main class="main home">
+      <header class="hero">
+        <CentralWeb.Logo.logo class="hero__logo" />
+        <h1 class="hero__title">General</h1>
+        <p id="status" class="state">
+          <span class={["dot", !@live? && "dot--idle"]}></span>
+          <span>{if @live?, do: "live", else: "connecting"}</span>
+        </p>
+      </header>
+      <section>
+        <h2 class="section-title">Nodes</h2>
+        <p :if={@nodes == []} class="muted">No PC connected.</p>
+        <ul id="nodes" class="grid">
+          <li :for={node <- @nodes} class="card surface">
+            <h3 class="card__name">{node.name}</h3>
+            <p class="card__meta num"><span>{node.os}</span><span>{node.version}</span></p>
+          </li>
+        </ul>
+      </section>
+      <.form for={%{}} action={~p"/logout"} class="row-actions">
+        <button class="btn btn--sm" type="submit">Log out</button>
       </.form>
     </main>
     """

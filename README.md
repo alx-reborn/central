@@ -13,7 +13,7 @@ mix check        # format, unused deps, warnings, limits, tests
 mix central.node   # token for one PC, shown once
 ```
 
-Then on that PC: `alx login <central-url>` and `alx connect`. Messages: the `protocol` repository.
+Then on that PC: `alx login <central-url>` and `alx service install` (or `alx run` in a terminal). Messages: the `protocol` repository.
 
 ## Signing in
 

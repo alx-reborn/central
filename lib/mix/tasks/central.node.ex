@@ -11,7 +11,7 @@ defmodule Mix.Tasks.Central.Node do
     Mix.shell().info("""
     #{token}
 
-    On that PC: alx login <central-url>, paste it, then alx connect. It is not shown again.
+    On that PC: alx login <central-url>, paste it, then alx service install. It is not shown again.
     """)
   end
 end

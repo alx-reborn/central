@@ -18,12 +18,15 @@ defmodule CentralWeb.Router do
     get "/login", SessionController, :new
     post "/login", SessionController, :create
     post "/logout", SessionController, :delete
+    post "/login/qr", SessionController, :qr
   end
 
   scope "/", CentralWeb do
     pipe_through [:browser, :require_login]
 
-    live_session :signed_in, on_mount: {CentralWeb.Auth, :require_login} do
+    live_session :signed_in,
+      on_mount: {CentralWeb.Auth, :require_login},
+      session: {CentralWeb.CentralPC, :session, []} do
       live "/", HomeLive
     end
   end

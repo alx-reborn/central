@@ -1,5 +1,5 @@
 defmodule Mix.Tasks.Central.Login do
-  @shortdoc "Shows a QR code to sign in from the phone"
+  @shortdoc "Shows a QR code to sign in from the phone, in the terminal"
   @moduledoc false
   use Mix.Task
 

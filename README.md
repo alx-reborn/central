@@ -22,12 +22,18 @@ mix central.login   # QR for the phone: one use, 5 minutes
 mix central.key     # long key for another computer; signs everyone out
 ```
 
-Both need a shell on the Central PC. Sessions last 90 days; "Log out" ends one.
-For a phone on the same network: `LAN=1 mix phx.server` and `CENTRAL_URL=http://<pc-ip>:4000 mix central.login`.
+On the Central PC the web also has "Connect a phone" (open it as `http://localhost:4000`), which shows the QR.
+Scan it with the phone's camera.
+
+Both commands need a shell on the Central PC. Sessions last 90 days; "Log out" ends one.
+For a phone on the same network: `LAN=1 CENTRAL_URL=http://<pc-ip>:4000 mix phx.server` (and the same
+`CENTRAL_URL` for `mix central.login`).
 Plain HTTP on the LAN is not encrypted.
 
 ## Access from outside
 
-Planned: Cloudflare Tunnel with a domain. Not set up. 
+Planned: Cloudflare Tunnel with a domain. Not set up.
+The tunnel or proxy must send its public `Host` or a forwarding header (`cloudflared` does by default):
+otherwise its visitors would count as the Central PC and could get the phone QR.
 
 The secrets in `config/dev.exs` are public. Anything reachable from outside runs in prod mode with its own `SECRET_KEY_BASE`.

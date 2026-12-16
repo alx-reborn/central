@@ -3,9 +3,10 @@ defmodule CentralWeb.HomeLive do
   use CentralWeb, :live_view
 
   @impl true
-  def mount(_params, _session, socket) do
+  def mount(_params, session, socket) do
     if connected?(socket), do: Phoenix.PubSub.subscribe(Central.PubSub, "nodes")
-    {:ok, socket |> assign(:live?, connected?(socket)) |> assign_nodes()}
+    socket = assign(socket, live?: connected?(socket), central_pc?: session["central_pc"])
+    {:ok, assign_nodes(socket)}
   end
 
   @impl true
@@ -38,6 +39,7 @@ defmodule CentralWeb.HomeLive do
           </li>
         </ul>
       </section>
+      <CentralWeb.SessionHTML.phone_button :if={@central_pc?} />
       <.form for={%{}} action={~p"/logout"} class="row-actions">
         <button class="btn btn--sm" type="submit">Log out</button>
       </.form>

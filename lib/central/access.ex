@@ -15,7 +15,11 @@ defmodule Central.Access do
 
   def session_seconds, do: @session_seconds
 
-  def create_link(now \\ now()), do: insert("link", now + @link_seconds)
+  def create_link(now \\ now()) do
+    # Unused links pile up otherwise: the web can ask for them.
+    Repo.delete_all(from a in "access", where: a.kind == "link" and a.expires_at <= ^now)
+    insert("link", now + @link_seconds)
+  end
 
   @doc "Replaces the long key and signs every browser out."
   def create_key do

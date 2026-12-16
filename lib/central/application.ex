@@ -13,6 +13,7 @@ defmodule Central.Application do
        repos: Application.fetch_env!(:central, :ecto_repos), skip: skip_migrations?()},
       {Phoenix.PubSub, name: Central.PubSub},
       # Start to serve requests, typically the last entry
+      CentralWeb.Presence,
       CentralWeb.Endpoint
     ]
 

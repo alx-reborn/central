@@ -2,8 +2,9 @@ defmodule Central.Access do
   @moduledoc """
   Who may use the Central. Secrets are issued only from a shell on the Central PC.
 
-  Three kinds: `link` (in the QR, one use, short lived), `key` (long text for other
-  computers, valid until replaced) and `session` (one per signed in browser).
+  Four kinds: `link` (in the QR, one use, short lived), `key` (long text for other
+  computers, valid until replaced), `session` (one per signed in browser) and `node`
+  (one per PC that runs the program).
   """
   import Ecto.Query
 
@@ -18,8 +19,15 @@ defmodule Central.Access do
 
   @doc "Replaces the long key and signs every browser out."
   def create_key do
-    Repo.delete_all(from a in "access", where: a.kind != "link")
+    Repo.delete_all(from a in "access", where: a.kind == "key" or a.kind == "session")
     insert("key", nil)
+  end
+
+  def create_node_token, do: insert("node", nil)
+
+  def node_token?(token) do
+    hash = hash(token)
+    Repo.exists?(from a in "access", where: a.hash == ^hash and a.kind == "node")
   end
 
   @doc "Trades a QR link or the long key for a new session."

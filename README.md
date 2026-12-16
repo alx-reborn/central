@@ -7,6 +7,14 @@ mix phx.server   # http://localhost:4000
 mix check        # format, unused deps, warnings, limits, tests
 ```
 
+## Connecting a PC
+
+```sh
+mix central.node   # token for one PC, shown once
+```
+
+Then on that PC: `alx login <central-url>` and `alx connect`. Messages: the `protocol` repository.
+
 ## Signing in
 
 ```sh
@@ -21,3 +29,5 @@ Plain HTTP on the LAN is not encrypted.
 ## Access from outside
 
 Planned: Cloudflare Tunnel with a domain. Not set up. 
+
+The secrets in `config/dev.exs` are public. Anything reachable from outside runs in prod mode with its own `SECRET_KEY_BASE`.

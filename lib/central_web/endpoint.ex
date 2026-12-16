@@ -16,6 +16,10 @@ defmodule CentralWeb.Endpoint do
     websocket: [connect_info: [session: @session_options]],
     longpoll: [connect_info: [session: @session_options]]
 
+  socket "/node", CentralWeb.NodeSocket,
+    websocket: [connect_info: [:x_headers], max_frame_size: 65_536, timeout: 60_000],
+    longpoll: false
+
   # Serve at "/" the static files from "priv/static" directory.
   #
   # When code reloading is disabled (e.g., in production),
